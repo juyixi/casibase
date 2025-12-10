@@ -49,6 +49,7 @@ func (p *GeminiModelProvider) GetPricing() string {
 	return `URL: https://ai.google.dev/gemini-api/docs/pricing
 | Model                                    | Input Price (per 1M tokens)              | Output Price (per 1M tokens)            |
 |------------------------------------------|------------------------------------------|-----------------------------------------|
+| Gemini 3 Pro Preview                     | $2.00 (<= 200k), $4.00 (> 200k)          | $12.00 (<= 200k), $18.00 (> 200k)       |
 | Gemini 2.5 Flash Preview                 | $0.15 (text/image/video), $1.00 (audio) | Non-thinking: $0.60, Thinking: $3.50    |
 | Gemini 2.5 Pro Preview                   | $1.25 (≤200k), $2.50 (>200k)           | $10.00 (≤200k), $15.00 (>200k)         |
 | Gemini 2.5 Flash Native Audio            | $0.50 (text), $3.00 (audio/video)      | $2.00 (text), $12.00 (audio)           |
@@ -74,6 +75,12 @@ func (p *GeminiModelProvider) calculatePrice(modelResult *ModelResult, lang stri
 	var inputPricePerMillionTokens, outputPricePerMillionTokens float64
 
 	switch {
+	// Gemini 3 Pro Preview models
+	case strings.Contains(p.subType, "gemini-3-pro-preview"):
+	    // Using ≤200k pricing as default
+	    inputPricePerMillionTokens = 2.00
+		outputPricePerMillionTokens = 12.00
+
 	// Gemini 2.5 Flash Preview models (including thinking variant)
 	case strings.Contains(p.subType, "gemini-2.5-flash-preview"):
 		if strings.Contains(p.subType, "thinking") {

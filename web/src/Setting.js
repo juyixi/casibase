@@ -1486,6 +1486,7 @@ export function getModelSubTypeOptions(type) {
       {id: "gemini-2.5-flash-preview-native-audio-dialog-rai-v3", name: "gemini-2.5-flash-preview-native-audio-dialog-rai-v3"},
       {id: "gemini-2.5-flash-exp-native-audio-thinking-dialog", name: "gemini-2.5-flash-exp-native-audio-thinking-dialog"},
       {id: "gemini-2.0-flash-live-001", name: "gemini-2.0-flash-live-001"},
+      {id: "gemini-3-pro-preview", name: "gemini-3-pro-preview"}
     ];
   } else if (type === "GitHub") {
     return [
